@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Ma'am 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #39062f, #160019 55%, #050008);
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+#sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(#fff 1px, transparent 1.5px),
+        radial-gradient(#ff91ed 1px, transparent 1.5px);
+    background-size: 73px 83px, 113px 127px;
+    background-position: 0 0, 35px 48px;
+    opacity: .4;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 35px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#intro {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #ffc5f5;
+    text-shadow: 0 0 15px #ff00c8;
+}
+
+#countdown {
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+    font-size: clamp(110px, 27vw, 180px);
+    font-weight: 900;
+    color: white;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 25px #ff48d6,
+        0 0 60px #ff00bb,
+        0 0 100px #ff00bb;
+    animation: pulse .8s infinite alternate;
+}
+
+#celebration {
+    display: none;
+    width: 100%;
+    max-width: 720px;
+    animation: reveal 1.5s ease-out forwards;
+}
+
+.eyebrow {
+    color: #ffc3f3;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px #ff00c8;
+}
+
+h1 {
+    margin: 25px 0;
+    font-family: Arial, sans-serif;
+    font-size: clamp(38px, 10vw, 78px);
+    line-height: 1.18;
+    font-weight: 900;
+    color: white;
+    text-shadow:
+        0 0 5px white,
+        0 0 15px #ffb3f0,
+        0 0 30px #ff39d2,
+        0 0 60px #ff00bb,
+        0 0 100px #ff00bb;
+    animation: neon 1.3s ease-in-out infinite alternate;
+}
+
+.subtitle {
+    color: #ffd4f6;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #ff00c8;
+}
+
+.divider {
+    color: #ff8ce5;
+    margin: 28px 0 20px;
+    font-size: 22px;
+    text-shadow: 0 0 15px #ff00c8;
+}
+
+.note {
+    max-width: 460px;
+    width: 100%;
+    margin: 12px auto 0;
+    padding: 23px 20px;
+    border: 1px solid #ff69dc;
+    border-radius: 22px;
+    background: rgba(65, 5, 54, .7);
+    box-shadow:
+        0 0 15px rgba(255, 0, 187, .4),
+        inset 0 0 18px rgba(255, 0, 187, .1);
+    animation: noteGlow 2s infinite alternate;
+}
+
+.note h2 {
+    color: #ffb5ed;
+    font-size: 21px;
+    text-shadow: 0 0 12px #ff00bb;
+}
+
+.note p {
+    color: #ffe5f8;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.signature {
+    color: #ff9be8;
+    font-size: 16px;
+    text-shadow: 0 0 12px #ff00bb;
+}
+
+#replay {
+    margin-top: 25px;
+    padding: 12px 24px;
+    border: 1px solid #ff8ce5;
+    border-radius: 30px;
+    background: rgba(255, 0, 187, .12);
+    color: #ffd5f5;
+    box-shadow: 0 0 15px #ff00bb;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+@keyframes pulse {
+    from { transform: scale(.94); }
+    to { transform: scale(1.06); }
+}
+
+@keyframes reveal {
+    0% {
+        opacity: 0;
+        transform: scale(.3) translateY(35px);
+        filter: blur(12px);
+    }
+    65% {
+        opacity: 1;
+        transform: scale(1.08);
+        filter: blur(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes neon {
+    from {
+        text-shadow:
+            0 0 5px white,
+            0 0 15px #ff70df,
+            0 0 30px #ff00bb,
+            0 0 55px #ff00bb;
+    }
+    to {
+        text-shadow:
+            0 0 8px white,
+            0 0 22px #ffb3f0,
+            0 0 45px #ff00bb,
+            0 0 85px #ff00bb;
+    }
+}
+
+@keyframes noteGlow {
+    from { box-shadow: 0 0 10px #a50080; }
+    to { box-shadow: 0 0 25px #ff00bb; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="sky"></canvas>
+<div class="stars"></div>
+
+<main class="container">
+
+    <div id="intro">A LITTLE SURPRISE FOR YOU ✨</div>
+    <div id="countdown">3</div>
+
+    <section id="celebration">
+
+        <div class="eyebrow">✨ A NEW BEGINNING ✨</div>
+
+        <h1>
+            HAPPY<br>
+            NEW YEAR<br>
+            MA'AM 💗
+        </h1>
+
+        <div class="subtitle">
+            ✨ 2027 · YOUR SPECIAL YEAR ✨
+        </div>
+
+        <div class="divider">♡ ✧ ♡ ✧ ♡</div>
+
+        <div class="note">
+            <h2>A Little Note For You 💌</h2>
+
+            <p>
+                May this year bring you endless happiness,
+                beautiful memories, and all the love your
+                heart deserves. ✨
+            </p>
+
+            <p>
+                Thank you for being my universe, Ma'am.
+                You make my world brighter just by being
+                in it. 🫠🧿
+            </p>
+
+            <div class="signature">
+                Always stay happy, Ma'am 💗🪐
+            </div>
+        </div>
+
+        <button id="replay" onclick="startCelebration()">
+            WATCH AGAIN ✨
+        </button>
+
+    </section>
+</main>
+
+<script>
+const canvas = document.getElementById("sky");
+const ctx = canvas.getContext("2d");
+
+let W, H;
+let particles = [];
+let countdownTimer;
+
+function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+function launchFirework() {
+    const x = Math.random() * W;
+    const y = Math.random() * H * .65;
+    const hue = 290 + Math.random() * 65;
+    const count = 65;
+
+    for (let i = 0; i < count; i++) {
+        const angle = Math.PI * 2 * i / count;
+        const speed = 1.2 + Math.random() * 4;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 70 + Math.random() * 30,
+            maxLife: 100,
+            hue: hue,
+            size: 1 + Math.random() * 2
+        });
+    }
+}
+
+function animateSky() {
+    ctx.clearRect(0, 0, W, H);
+
+    if (Math.random() < .045 && particles.length < 1500) {
+        launchFirework();
+    }
+
+    particles = particles.filter(p => p.life > 0);
+
+    for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .025;
+        p.vx *= .99;
+        p.vy *= .99;
+        p.life--;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle =
+            `hsla(${p.hue},100%,75%,${p.life / p.maxLife})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#ff00cc";
+        ctx.fill();
+    }
+
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(animateSky);
+}
+
+animateSky();
+
+function startCelebration() {
+    clearInterval(countdownTimer);
+
+    const counter = document.getElementById("countdown");
+    const intro = document.getElementById("intro");
+    const celebration = document.getElementById("celebration");
+
+    celebration.style.display = "none";
+    counter.style.display = "block";
+    intro.style.display = "block";
+
+    let count = 3;
+    counter.textContent = count;
+
+    countdownTimer = setInterval(() => {
+        count--;
+
+        if (count > 0) {
+            counter.textContent = count;
+        } else {
+            clearInterval(countdownTimer);
+
+            counter.style.display = "none";
+            intro.style.display = "none";
+
+            celebration.style.display = "block";
+
+            for (let i = 0; i < 8; i++) {
+                setTimeout(launchFirework, i * 300);
+            }
+        }
+    }, 1000);
+}
+
+startCelebration();
+</script>
+
+
+
+<audio id="newYearSong" src="jaaniye.mp3" autoplay preload="auto"></audio>
+
+
+<button id="musicButton" onclick="document.getElementById('newYearSong').play(); this.style.display='none';"
+style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;background:#ff1493;color:white;border:1px solid #ffb6e6;border-radius:25px;padding:12px 22px;box-shadow:0 0 18px #ff1493;">
+🎵 PLAY MUSIC 💗
+</button>
+</body>
+
+</body>
+</html>

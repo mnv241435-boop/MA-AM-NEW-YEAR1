@@ -1,0 +1,405 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy New Year, Ma'am ✨💕🌷</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    text-align: center;
+    color: #a83e70;
+    background: linear-gradient(
+        135deg,
+        #ffe1ee,
+        #fff7fb,
+        #ffd5e8,
+        #f5e0ff
+    );
+    overflow-x: hidden;
+}
+
+.sparkle {
+    position: fixed;
+    font-size: 23px;
+    pointer-events: none;
+    animation: float 3s ease-in-out infinite;
+}
+
+.s1 { top: 7%; left: 8%; }
+.s2 { top: 13%; right: 9%; animation-delay: 1s; }
+.s3 { bottom: 12%; left: 10%; animation-delay: 1.5s; }
+.s4 { bottom: 9%; right: 10%; animation-delay: 2s; }
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-7deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(7deg);
+    }
+}
+
+.card {
+    width: 100%;
+    max-width: 480px;
+    padding: 28px 22px;
+    background: rgba(255, 255, 255, 0.91);
+    border: 2px solid white;
+    border-radius: 30px;
+    box-shadow: 0 12px 40px #e9b0cf;
+    position: relative;
+}
+
+.ribbon {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 25px;
+    background: #ffe4ef;
+    color: #b44c7e;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.kitty {
+    display: block;
+    width: 180px;
+    height: 190px;
+    object-fit: contain;
+    margin: 15px auto;
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+    color: #e45b99;
+    font-size: clamp(28px, 7vw, 37px);
+    line-height: 1.35;
+    margin: 15px 0;
+    text-shadow: 0 3px 12px #ffd1e5;
+}
+
+h2 {
+    color: #bd5b91;
+    font-size: 21px;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.intro {
+    font-size: 16px;
+}
+
+.divider {
+    color: #e88cb6;
+    letter-spacing: 7px;
+    margin: 18px 0;
+}
+
+.envelope {
+    display: block;
+    font-size: 65px;
+    margin: 18px auto 5px;
+    animation: float 2s ease-in-out infinite;
+    filter: drop-shadow(0 5px 8px #f2bdd7);
+}
+
+.click-text {
+    color: #d64d91;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 10px 0 16px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 24px;
+    color: white;
+    background: linear-gradient(100deg, #ff78b2, #d98bdf);
+    box-shadow: 0 5px 16px #efb4d2;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#status {
+    font-size: 13px;
+    color: #b44c7e;
+}
+
+#note {
+    display: none;
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px dashed #e68db8;
+    border-radius: 20px;
+    background: #fff0f7;
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    font-size: 12px;
+    margin-top: 25px;
+    color: #bd7096;
+    line-height: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sparkle s1">✨</div>
+<div class="sparkle s2">💕</div>
+<div class="sparkle s3">🌷</div>
+<div class="sparkle s4">✨</div>
+
+<main class="card">
+
+    <div class="ribbon">A LITTLE SURPRISE FOR YOU 🎀</div>
+
+    <img
+        class="kitty"
+        src="hello-kitty.webp"
+        alt="Hello Kitty holding pink tulips"
+    >
+
+    <h1>
+        HAPPY NEW YEAR<br>
+        MA'AM ✨💕🌷
+    </h1>
+
+    <h2>Here Is Something 4U 💌</h2>
+
+    <p class="intro">
+        A little surprise, made with care,
+        just to make your new year a little sweeter. 🌸
+    </p>
+
+    <div class="divider">♡ ✧ ♡ ✧ ♡</div>
+
+    <div class="envelope">💌</div>
+
+    <p class="click-text">↓ CLICK HERE ↓</p>
+
+    <button id="surpriseButton" onclick="openSurprise()">
+        CLICK HERE 💌
+    </button>
+
+    <p id="status"></p>
+
+    
+<button type="button" onclick="showMusicPage()">
+    Songs 4u 💕😁
+</button>
+
+
+<div id="musicOptions" style="display:none; text-align:center; margin:20px auto; padding:18px; background:#ffe6f0; color:#a04470; border-radius:20px;">
+
+    <h3>This song is dedicated to you 💗</h3>
+
+    <audio id="mySong" src="jaaniye.mp3" preload="auto"></audio>
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+        <button type="button" onclick="selectSong('jaaniye.mp3')">Jaaniye ✨</button>
+        <button type="button" onclick="selectSong('kinna sona.mp3')">Kinna Sona 💗</button>
+        <button type="button" onclick="selectSong('zulfe.mp3')">Zulfe 🌷</button>
+    </div>
+</div>
+
+    <div id="note">
+        <h2>A Little Note For You 💗</h2>
+
+        <p>
+            Happy New Year, Ma'am! ✨💕🌷
+        </p>
+
+        <p>
+            I'm really glad that you're a part of my life.
+            Thank you for all our pyaarii conversations, the laughs,
+            and jb hamne puri raat baat ki thi subha tak vo mera fav moment hai 
+            and i guess apka bhi 💗
+        </p>
+
+        <p>
+            I hope 2027 me hamara bond aur bhi jyada pyaraa aur strong ho,and iss year ham dono milenge bhi to mere liye
+            ye vaise bhi bht speacial and i thank universe ki mujhe aapse milvaya
+           aapko universe countless reasons de smile ke and mai chahungauss smile vjha mai bnu. 🌷✨
+        </p>
+
+        <p>
+            please stay with me forver and
+            Wishing you a beautiful year ahead! 💕
+        </p>
+   
+        <div class="divider">♡ 🌸 ♡ 🌷 ♡</div>
+    </div>
+
+<button type="button"
+    onclick="window.location.href='MINE%20UNIVERSE.html'"
+    style="display:block; margin:25px auto; padding:15px 30px; background:linear-gradient(135deg,#ffb6d9,#ff69b4,#e754a6); color:white; font-size:17px; font-weight:bold; font-family:Georgia,serif; border:2px solid #fff0f7; border-radius:35px; box-shadow:0 5px 18px rgba(255,105,180,0.4); cursor:pointer; letter-spacing:1px;">
+    MINE UNIVERSE ✨🪐✨
+</button>
+
+    <footer>
+        Made with ♡ and lots of care<br>
+        ✨💕🌷 • NEW YEAR 2027 • ✨💕🌷
+    </footer>
+
+</main>
+
+
+<script>
+const songParts = {
+    "jaaniye.mp3": { start: 1, end: 213 },
+    "kinna sona.mp3": { start: 122, end: 180 },
+    "zulfe.mp3": { start: 45, end: 126 }
+};
+
+let currentStart = 1;
+let currentEnd = 213;
+
+function updateStatus(message) {
+    const status = document.getElementById("status");
+    if (status) status.textContent = message;
+}
+
+function updateButton(message) {
+    const button = document.getElementById("surpriseButton");
+    if (button) button.textContent = message;
+}
+
+async function playCurrentPart() {
+    const song = document.getElementById("mySong");
+    if (!song) {
+        updateStatus("Music player not found 💗");
+        return;
+    }
+
+    try {
+        if (song.readyState < 1) {
+            await new Promise((resolve, reject) => {
+                song.addEventListener("loadedmetadata", resolve, { once: true });
+                song.addEventListener("error", reject, { once: true });
+            });
+        }
+
+        if (song.duration < currentEnd) {
+            updateStatus("Please check the song file and timeline.");
+            return;
+        }
+
+        song.currentTime = currentStart;
+        await song.play();
+
+        updateButton("Pause Music 🎵");
+        updateStatus("A little music, just for you 💕");
+    } catch (error) {
+        updateStatus("Check the song filename, then try again 💗");
+    }
+}
+
+async function openSurprise() {
+    const note = document.getElementById("note");
+    const song = document.getElementById("mySong");
+
+    if (note) {
+        note.style.display = "block";
+        note.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    if (!song) return;
+
+    if (song.paused) {
+        await playCurrentPart();
+    } else {
+        song.pause();
+        updateButton("Play Music 🎵");
+        updateStatus("Music paused 💗");
+    }
+}
+
+
+function showMusicPage() {
+    const player = document.getElementById("musicOptions");
+
+    if (player) {
+        player.style.display = "block";
+        player.scrollIntoView({
+
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+async function selectSong(filename) {
+    const song = document.getElementById("mySong");
+    const part = songParts[filename];
+
+    if (!song || !part) return;
+
+    song.pause();
+    currentStart = part.start;
+    currentEnd = part.end;
+    song.src = filename;
+    song.load();
+
+    await playCurrentPart();
+}
+
+const musicPlayer = document.getElementById("mySong");
+
+if (musicPlayer) {
+    musicPlayer.addEventListener("timeupdate", function () {
+        if (!musicPlayer.paused &&
+            musicPlayer.currentTime >= currentEnd) {
+            musicPlayer.pause();
+            musicPlayer.currentTime = currentStart;
+            updateButton("Play Music 🎵");
+            updateStatus("Song section finished 💗");
+        }
+    });
+}
+</script>
+
+
+</body>
+</html>
